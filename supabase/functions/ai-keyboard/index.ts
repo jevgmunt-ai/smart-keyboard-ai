@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -15,33 +16,91 @@ const SYSTEM_PROMPTS: Record<string, string> = {
     "You are a writing style assistant. Rewrite the given text in the specified tone/style. Return ONLY the rewritten text, nothing else. Preserve the original language and meaning.",
 };
 
+const ALLOWED_ACTIONS = new Set(["grammar", "translate", "tone"]);
+const ALLOWED_LANGUAGES = new Set([
+  "en", "cs", "de", "fr", "es", "it", "pt", "pl", "sk", "ru", "uk",
+  "nl", "sv", "no", "da", "fi", "hu", "ro", "bg", "el", "tr", "ar",
+  "he", "hi", "ja", "ko", "zh", "vi", "th", "id",
+]);
+const ALLOWED_TONES = new Set(["formal", "friendly", "professional"]);
+const MAX_TEXT_LENGTH = 5000;
+
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
 
   try {
+    // --- Authentication ---
+    const authHeader = req.headers.get("Authorization");
+    if (!authHeader?.startsWith("Bearer ")) {
+      return new Response(
+        JSON.stringify({ error: "Unauthorized" }),
+        { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+    const supabase = createClient(
+      Deno.env.get("SUPABASE_URL")!,
+      Deno.env.get("SUPABASE_ANON_KEY")!,
+      { global: { headers: { Authorization: authHeader } } }
+    );
+    const token = authHeader.replace("Bearer ", "");
+    const { data: claimsData, error: claimsError } = await supabase.auth.getClaims(token);
+    if (claimsError || !claimsData?.claims) {
+      return new Response(
+        JSON.stringify({ error: "Unauthorized" }),
+        { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+
+    // --- Input validation ---
     const { action, text, language, tone } = await req.json();
 
-    if (!action || !text) {
+    if (!action || !text || typeof text !== "string") {
       return new Response(
         JSON.stringify({ error: "Missing action or text" }),
         { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     }
 
-    const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
-    if (!LOVABLE_API_KEY) {
-      throw new Error("LOVABLE_API_KEY is not configured");
-    }
-
-    const systemPrompt = SYSTEM_PROMPTS[action];
-    if (!systemPrompt) {
+    if (!ALLOWED_ACTIONS.has(action)) {
       return new Response(
         JSON.stringify({ error: "Invalid action" }),
         { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     }
+
+    if (text.length > MAX_TEXT_LENGTH) {
+      return new Response(
+        JSON.stringify({ error: `Text too long (max ${MAX_TEXT_LENGTH} characters)` }),
+        { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+
+    if (action === "translate" && (typeof language !== "string" || !ALLOWED_LANGUAGES.has(language))) {
+      return new Response(
+        JSON.stringify({ error: "Invalid or unsupported language" }),
+        { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+
+    if (action === "tone" && (typeof tone !== "string" || !ALLOWED_TONES.has(tone))) {
+      return new Response(
+        JSON.stringify({ error: "Invalid tone" }),
+        { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+
+    const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
+    if (!LOVABLE_API_KEY) {
+      console.error("LOVABLE_API_KEY is not configured");
+      return new Response(
+        JSON.stringify({ error: "Internal server error" }),
+        { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+
+    const systemPrompt = SYSTEM_PROMPTS[action];
 
     let userMessage = text;
     if (action === "translate") {
@@ -52,7 +111,7 @@ serve(async (req) => {
         friendly: "warm, casual and friendly",
         professional: "professional and business-appropriate",
       };
-      userMessage = `Rewrite the following text in a ${toneMap[tone] || "formal"} tone:\n\n${text}`;
+      userMessage = `Rewrite the following text in a ${toneMap[tone]} tone:\n\n${text}`;
     }
 
     const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
@@ -85,7 +144,10 @@ serve(async (req) => {
       }
       const errorText = await response.text();
       console.error("AI gateway error:", response.status, errorText);
-      throw new Error(`AI gateway error: ${response.status}`);
+      return new Response(
+        JSON.stringify({ error: "Internal server error" }),
+        { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
     }
 
     const data = await response.json();
@@ -96,9 +158,9 @@ serve(async (req) => {
       { headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
   } catch (e) {
-    console.error("ai-keyboard error:", e);
+    console.error("ai-keyboard internal error:", e);
     return new Response(
-      JSON.stringify({ error: e instanceof Error ? e.message : "Unknown error" }),
+      JSON.stringify({ error: "Internal server error" }),
       { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
   }
