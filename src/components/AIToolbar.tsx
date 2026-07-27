@@ -1,6 +1,7 @@
 import { Sparkles, Languages, PenLine, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import LanguageSelector from "./LanguageSelector";
+import { useI18n } from "@/lib/i18n";
 
 export type AIAction = "grammar" | "translate" | "tone";
 export type ToneStyle = "formal" | "friendly" | "professional";
@@ -14,12 +15,6 @@ interface AIToolbarProps {
   selectedTone: ToneStyle;
   onToneChange: (tone: ToneStyle) => void;
 }
-
-const TONES: { value: ToneStyle; label: string }[] = [
-  { value: "formal", label: "Formální" },
-  { value: "friendly", label: "Přátelský" },
-  { value: "professional", label: "Profesionální" },
-];
 
 export default function AIToolbar({
   onAction,
