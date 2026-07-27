@@ -39,62 +39,66 @@ export default function KeyboardLayout({ onKeyPress }: KeyboardLayoutProps) {
     if (shifted) setShifted(false);
   };
 
+  const keyBase =
+    "font-mono-key flex items-center justify-center rounded-lg text-sm font-semibold text-foreground select-none border-b-2 border-black/40 active:scale-95 active:border-b-0 transition-all duration-75";
+  const letterBg = "bg-accent/30";
+  const specialBg = "bg-muted";
+
   return (
-    <div className="w-full bg-keyboard-bg px-1 pt-2 pb-1 safe-area-bottom">
-      {rows.map((row, ri) => (
-        <div key={ri} className="flex justify-center gap-[3px] mb-[3px]">
-          {row.map((key) => {
-            const isSpecial = key === "⇧" || key === "⌫";
-            const isShiftActive = key === "⇧" && shifted;
-            const isPressed = pressedKey === key;
+    <div className="w-full bg-keyboard-bg px-2 pt-2 pb-2 safe-area-bottom">
+      {rows.map((row, ri) => {
+        const isMidRow = ri === 1;
+        return (
+          <div
+            key={ri}
+            className={`flex justify-center gap-1 mb-1.5 ${isMidRow ? "px-4" : ""}`}
+          >
+            {row.map((key) => {
+              const isSpecial = key === "⇧" || key === "⌫";
+              const isShiftActive = key === "⇧" && shifted;
 
-            return (
-              <button
-                key={key}
-                onPointerDown={() => handleKey(key)}
-                aria-label={key === "⇧" ? "Shift" : key === "⌫" ? "Backspace" : key}
-                className={`
-                  font-mono-key flex items-center justify-center rounded-md
-                  text-sm font-medium select-none transition-all duration-75
-                  ${isSpecial ? "min-w-[42px] px-2" : "min-w-[30px] flex-1 max-w-[38px]"}
-                  h-[42px]
-                  ${isShiftActive
-                    ? "bg-primary text-primary-foreground shadow-[0_2px_0_hsl(var(--key-shadow))]"
-                    : "bg-keyboard-key text-foreground shadow-[0_2px_0_hsl(var(--key-shadow))]"
-                  }
-                  ${isPressed ? "animate-key-press" : ""}
-                  active:scale-95 active:shadow-none
-                `}
-              >
-                {key}
-              </button>
-            );
-          })}
-        </div>
-      ))}
+              return (
+                <button
+                  key={key}
+                  onPointerDown={() => handleKey(key)}
+                  aria-label={key === "⇧" ? "Shift" : key === "⌫" ? "Backspace" : key}
+                  className={`
+                    ${keyBase} h-11
+                    ${isSpecial ? "w-11 shrink-0" : "flex-1 min-w-0"}
+                    ${isShiftActive ? "bg-primary text-primary-foreground" : isSpecial ? specialBg : letterBg}
+                    ${pressedKey === key ? "brightness-125" : ""}
+                  `}
+                >
+                  {key}
+                </button>
+              );
+            })}
+          </div>
+        );
+      })}
 
-      {/* Space bar row */}
-      <div className="flex justify-center gap-[3px] mt-[2px]">
+      {/* Bottom row: 123 · space · return */}
+      <div className="flex justify-center gap-1">
         <button
           onPointerDown={() => onKeyPress("123")}
-          aria-label="Číslice a symboly"
-          className="min-w-[42px] h-[42px] rounded-md bg-secondary text-secondary-foreground text-xs font-medium"
+          aria-label="123"
+          className={`${keyBase} h-11 basis-[15%] ${specialBg} text-xs`}
         >
           123
         </button>
         <button
           onPointerDown={() => onKeyPress(" ")}
           aria-label={t.spaceKey}
-          className="flex-1 h-[42px] rounded-md bg-keyboard-key text-muted-foreground text-sm font-medium shadow-[0_2px_0_hsl(var(--key-shadow))] active:scale-[0.99] active:shadow-none"
+          className={`${keyBase} h-11 flex-1 ${letterBg} text-muted-foreground text-xs`}
         >
           {t.spaceKey}
         </button>
         <button
           onPointerDown={() => onKeyPress("\n")}
           aria-label="Enter"
-          className="min-w-[70px] h-[42px] rounded-md bg-primary text-primary-foreground text-sm font-semibold"
+          className={`${keyBase} h-11 basis-[22%] bg-secondary text-secondary-foreground text-[11px] font-black uppercase tracking-wider border-b-2 border-black/60`}
         >
-          ↵
+          Return
         </button>
       </div>
     </div>

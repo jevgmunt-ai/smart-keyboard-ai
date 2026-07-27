@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,93 +6,90 @@
 
 @layer base {
   :root {
-    --background: 220 20% 97%;
-    --foreground: 220 25% 10%;
+    /* Cyber-minimal: deep purple-black background, lime + blue accents */
+    --background: 270 90% 6%;
+    --foreground: 0 0% 100%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 220 25% 10%;
+    --card: 270 60% 10%;
+    --card-foreground: 0 0% 100%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 220 25% 10%;
+    --popover: 270 60% 10%;
+    --popover-foreground: 0 0% 100%;
 
-    --primary: 250 90% 60%;
-    --primary-foreground: 0 0% 100%;
+    /* Primary = lime (salad green) */
+    --primary: 71 100% 50%;
+    --primary-foreground: 270 90% 12%;
 
-    --secondary: 220 15% 92%;
-    --secondary-foreground: 220 25% 10%;
+    /* Secondary = blue */
+    --secondary: 217 91% 60%;
+    --secondary-foreground: 0 0% 100%;
 
-    --muted: 220 15% 92%;
-    --muted-foreground: 220 10% 50%;
+    --muted: 270 40% 15%;
+    --muted-foreground: 260 15% 65%;
 
-    --accent: 170 70% 45%;
+    /* Accent = purple */
+    --accent: 265 85% 55%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 72% 55%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 220 15% 88%;
-    --input: 220 15% 88%;
-    --ring: 250 90% 60%;
+    --border: 265 40% 20%;
+    --input: 265 40% 20%;
+    --ring: 71 100% 50%;
 
-    --radius: 0.75rem;
+    --radius: 1rem;
 
-    --keyboard-bg: 220 15% 92%;
-    --key-bg: 0 0% 100%;
-    --key-shadow: 220 15% 80%;
-    --key-active: 250 90% 60%;
+    /* Keyboard tokens */
+    --keyboard-bg: 270 90% 4%;
+    --keyboard-key: 265 55% 20%;
+    --key-bg: 265 55% 20%;
+    --key-shadow: 0 0% 0%;
+    --key-active: 71 100% 50%;
 
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-background: 270 60% 10%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 71 100% 50%;
+    --sidebar-primary-foreground: 270 90% 12%;
+    --sidebar-accent: 265 40% 20%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 265 40% 20%;
+    --sidebar-ring: 71 100% 50%;
   }
 
   .dark {
-    --background: 230 25% 8%;
-    --foreground: 220 15% 93%;
-
-    --card: 230 22% 12%;
-    --card-foreground: 220 15% 93%;
-
-    --popover: 230 22% 12%;
-    --popover-foreground: 220 15% 93%;
-
-    --primary: 250 90% 65%;
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 230 20% 18%;
-    --secondary-foreground: 220 15% 93%;
-
-    --muted: 230 20% 18%;
-    --muted-foreground: 220 10% 55%;
-
-    --accent: 170 70% 50%;
+    --background: 270 90% 6%;
+    --foreground: 0 0% 100%;
+    --card: 270 60% 10%;
+    --card-foreground: 0 0% 100%;
+    --popover: 270 60% 10%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 71 100% 50%;
+    --primary-foreground: 270 90% 12%;
+    --secondary: 217 91% 60%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 270 40% 15%;
+    --muted-foreground: 260 15% 65%;
+    --accent: 265 85% 55%;
     --accent-foreground: 0 0% 100%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 220 15% 93%;
-
-    --border: 230 20% 20%;
-    --input: 230 20% 20%;
-    --ring: 250 90% 65%;
-
-    --keyboard-bg: 230 22% 10%;
-    --key-bg: 230 20% 18%;
-    --key-shadow: 230 25% 6%;
-    --key-active: 250 90% 65%;
-
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --destructive: 0 62.8% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 265 40% 20%;
+    --input: 265 40% 20%;
+    --ring: 71 100% 50%;
+    --keyboard-bg: 270 90% 4%;
+    --keyboard-key: 265 55% 20%;
+    --key-bg: 265 55% 20%;
+    --key-shadow: 0 0% 0%;
+    --key-active: 71 100% 50%;
+    --sidebar-background: 270 60% 10%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 71 100% 50%;
+    --sidebar-primary-foreground: 270 90% 12%;
+    --sidebar-accent: 265 40% 20%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 265 40% 20%;
+    --sidebar-ring: 71 100% 50%;
   }
 }
 
@@ -103,7 +100,7 @@
 
   body {
     @apply bg-background text-foreground;
-    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
     -webkit-tap-highlight-color: transparent;
     -webkit-touch-callout: none;
     user-select: none;
@@ -122,4 +119,7 @@
   .safe-area-top {
     padding-top: env(safe-area-inset-top, 0px);
   }
+
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+  .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
 }

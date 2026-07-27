@@ -28,24 +28,24 @@ const Index = () => {
 
   return (
     <div className="flex flex-col h-[100dvh] bg-background safe-area-top">
-      {/* Header */}
-      <header className="flex items-center gap-2.5 px-4 py-3 border-b border-border bg-card">
-        <img
-          src={logo}
-          alt="AI SmartType logo"
-          width={32}
-          height={32}
-          className="h-8 w-8 rounded-lg object-contain"
-        />
-        <div className="flex-1">
-          <h1 className="text-sm font-semibold tracking-tight">
-            SmartType AI Keyboard
-          </h1>
-          <p className="text-[10px] text-muted-foreground">{t.headerSubtitle}</p>
+      {/* Header — cyber-minimal */}
+      <header className="flex items-center gap-3 px-4 py-3 bg-accent/10 backdrop-blur-xl border-b border-border">
+        <div
+          className="w-9 h-9 bg-primary rounded-xl flex items-center justify-center rotate-3 shrink-0"
+          style={{ boxShadow: "4px 4px 0 hsl(var(--secondary))" }}
+        >
+          <span className="text-primary-foreground font-extrabold text-xl leading-none">S</span>
         </div>
+        <h1 className="flex-1 text-[11px] font-extrabold tracking-tight leading-tight uppercase text-foreground">
+          SmartType<br />
+          <span className="text-primary">AI Keyboard</span>
+        </h1>
         <Select value={getStoredUILocale()} onValueChange={(v) => setStoredUILocale(v)}>
-          <SelectTrigger aria-label="UI language" className="w-[120px] h-8 text-xs bg-card border-border">
-            <Globe className="h-3.5 w-3.5 mr-1" />
+          <SelectTrigger
+            aria-label="UI language"
+            className="w-auto min-w-[74px] h-7 px-3 gap-1 rounded-full text-[10px] font-bold uppercase bg-secondary/20 border border-secondary/40 text-secondary hover:bg-secondary/30"
+          >
+            <Globe className="h-3 w-3" />
             <SelectValue />
           </SelectTrigger>
           <SelectContent className="max-h-[300px]">
@@ -60,11 +60,11 @@ const Index = () => {
           variant="ghost"
           size="icon"
           aria-label="Sign out"
+          className="h-8 w-8 rounded-full text-muted-foreground hover:bg-white/10 hover:text-foreground"
           onClick={() => supabase.auth.signOut()}
         >
           <LogOut className="h-4 w-4" />
         </Button>
-
       </header>
 
       <main className="flex-1 flex flex-col min-h-0">

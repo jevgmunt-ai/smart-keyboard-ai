@@ -1,5 +1,4 @@
-import { Sparkles, Languages, PenLine, Loader2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Loader2 } from "lucide-react";
 import LanguageSelector from "./LanguageSelector";
 import { useI18n } from "@/lib/i18n";
 
@@ -31,67 +30,58 @@ export default function AIToolbar({
     { value: "friendly", label: t.friendly },
     { value: "professional", label: t.professional },
   ];
+
   return (
-    <div className="w-full bg-card border-t border-border px-3 py-2 space-y-2">
-      {/* AI action buttons */}
-      <div className="flex items-center gap-2">
-        <Button
-          size="sm"
-          variant="outline"
-          className="gap-1.5 text-xs h-8 border-primary/30 hover:bg-primary/10 hover:text-primary"
+    <div className="w-full px-3 pb-2 space-y-2">
+      {/* Action pills row */}
+      <div className="flex gap-2 overflow-x-auto scrollbar-hide pb-1">
+        <button
           onClick={() => onAction("grammar")}
           disabled={isLoading}
+          className="flex-none inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold bg-primary text-primary-foreground shadow-[0_0_15px_hsl(var(--primary)/0.35)] hover:scale-105 active:scale-95 transition-transform disabled:opacity-60"
         >
-          {loadingAction === "grammar" ? (
-            <Loader2 className="h-3.5 w-3.5 animate-spin" />
-          ) : (
-            <Sparkles className="h-3.5 w-3.5" />
-          )}
+          {loadingAction === "grammar" && <Loader2 className="h-3 w-3 animate-spin" />}
           {t.grammar}
-        </Button>
+        </button>
 
-        <Button
-          size="sm"
-          variant="outline"
-          className="gap-1.5 text-xs h-8 border-accent/30 hover:bg-accent/10 hover:text-accent"
+        <button
           onClick={() => onAction("translate", { language: selectedLanguage })}
           disabled={isLoading}
+          className="flex-none inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold bg-secondary text-secondary-foreground hover:brightness-110 active:scale-95 transition-all disabled:opacity-60"
         >
-          {loadingAction === "translate" ? (
-            <Loader2 className="h-3.5 w-3.5 animate-spin" />
-          ) : (
-            <Languages className="h-3.5 w-3.5" />
-          )}
+          {loadingAction === "translate" && <Loader2 className="h-3 w-3 animate-spin" />}
           {t.translate}
-        </Button>
+        </button>
 
-        <LanguageSelector value={selectedLanguage} onChange={onLanguageChange} />
+        {TONES.map((tone) => {
+          const active = selectedTone === tone.value;
+          return (
+            <button
+              key={tone.value}
+              onClick={() => {
+                onToneChange(tone.value);
+                onAction("tone", { tone: tone.value });
+              }}
+              disabled={isLoading}
+              className={`flex-none inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold border transition-colors disabled:opacity-60 ${
+                active
+                  ? "bg-accent text-accent-foreground border-accent"
+                  : "bg-accent/25 text-foreground/80 border-accent/40 hover:bg-accent/40"
+              }`}
+            >
+              {loadingAction === "tone" && active && <Loader2 className="h-3 w-3 animate-spin" />}
+              {tone.label}
+            </button>
+          );
+        })}
       </div>
 
-      {/* Tone selector */}
-      <div className="flex items-center gap-2">
-        <PenLine className="h-3.5 w-3.5 text-muted-foreground" />
-        <span className="text-xs text-muted-foreground mr-1">{t.toneLabel}</span>
-        {TONES.map((tone) => (
-          <Button
-            key={tone.value}
-            size="sm"
-            variant={selectedTone === tone.value ? "default" : "ghost"}
-            className={`text-xs h-7 px-2.5 ${
-              selectedTone === tone.value ? "" : "text-muted-foreground"
-            }`}
-            onClick={() => {
-              onToneChange(tone.value);
-              onAction("tone", { tone: tone.value });
-            }}
-            disabled={isLoading}
-          >
-            {loadingAction === "tone" && selectedTone === tone.value ? (
-              <Loader2 className="h-3 w-3 animate-spin mr-1" />
-            ) : null}
-            {tone.label}
-          </Button>
-        ))}
+      {/* Target language row */}
+      <div className="flex items-center justify-between bg-card/80 border border-border rounded-2xl px-3 py-2">
+        <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+          {t.toneLabel /* reused as "Target" region label */}
+        </span>
+        <LanguageSelector value={selectedLanguage} onChange={onLanguageChange} />
       </div>
     </div>
   );
