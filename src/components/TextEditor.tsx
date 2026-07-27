@@ -11,6 +11,7 @@ interface TextEditorProps {
 
 export default function TextEditor({ text, onChange, correctedText, isProcessing }: TextEditorProps) {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const t = useI18n();
 
   useEffect(() => {
     if (correctedText !== null && correctedText !== undefined) {
