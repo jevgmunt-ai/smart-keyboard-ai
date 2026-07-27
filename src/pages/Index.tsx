@@ -19,6 +19,7 @@ const Index = () => {
     handleKeyPress,
     handleAIAction,
   } = useAIKeyboard();
+  const t = useI18n();
 
   return (
     <div className="flex flex-col h-[100dvh] bg-background safe-area-top">
