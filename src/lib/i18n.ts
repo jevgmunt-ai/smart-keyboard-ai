@@ -113,6 +113,42 @@ const DICT: Record<string, Partial<UIStrings>> = {
   bg: { headerSubtitle: "Граматика · Превод · Тон", grammar: "Граматика", translate: "Превод", toneLabel: "Тон:", formal: "Официален", friendly: "Приятелски", professional: "Професионален", languagePlaceholder: "Език", spaceKey: "интервал", processing: "ИИ обработва..." },
 };
 
+const STORAGE_KEY = "smarttype.uiLocale";
+
+export const SUPPORTED_UI_LOCALES: { code: string; label: string }[] = [
+  { code: "auto", label: "Auto" },
+  { code: "en", label: "English" },
+  { code: "cs", label: "Čeština" },
+  { code: "sk", label: "Slovenčina" },
+  { code: "de", label: "Deutsch" },
+  { code: "fr", label: "Français" },
+  { code: "es", label: "Español" },
+  { code: "it", label: "Italiano" },
+  { code: "pt", label: "Português" },
+  { code: "pl", label: "Polski" },
+  { code: "nl", label: "Nederlands" },
+  { code: "sv", label: "Svenska" },
+  { code: "da", label: "Dansk" },
+  { code: "fi", label: "Suomi" },
+  { code: "no", label: "Norsk" },
+  { code: "ru", label: "Русский" },
+  { code: "uk", label: "Українська" },
+  { code: "tr", label: "Türkçe" },
+  { code: "hu", label: "Magyar" },
+  { code: "ro", label: "Română" },
+  { code: "el", label: "Ελληνικά" },
+  { code: "ja", label: "日本語" },
+  { code: "ko", label: "한국어" },
+  { code: "zh", label: "中文" },
+  { code: "ar", label: "العربية" },
+  { code: "he", label: "עברית" },
+  { code: "hi", label: "हिन्दी" },
+  { code: "vi", label: "Tiếng Việt" },
+  { code: "th", label: "ไทย" },
+  { code: "id", label: "Bahasa Indonesia" },
+  { code: "bg", label: "Български" },
+];
+
 function detectLocale(): string {
   if (typeof navigator === "undefined") return "en";
   const raw = (navigator.language || "en").toLowerCase();
@@ -120,11 +156,38 @@ function detectLocale(): string {
   return DICT[base] ? base : "en";
 }
 
+export function getStoredUILocale(): string {
+  if (typeof localStorage === "undefined") return "auto";
+  return localStorage.getItem(STORAGE_KEY) || "auto";
+}
+
+export function setStoredUILocale(code: string) {
+  if (typeof localStorage === "undefined") return;
+  localStorage.setItem(STORAGE_KEY, code);
+  window.dispatchEvent(new Event("ui-locale-change"));
+}
+
 export function getStrings(locale?: string): UIStrings {
   const key = locale ?? detectLocale();
   return { ...EN, ...(DICT[key] ?? {}) };
 }
 
+import { useSyncExternalStore } from "react";
+
 export function useI18n(): UIStrings {
-  return getStrings();
+  const stored = useSyncExternalStore(
+    (cb) => {
+      window.addEventListener("ui-locale-change", cb);
+      window.addEventListener("storage", cb);
+      return () => {
+        window.removeEventListener("ui-locale-change", cb);
+        window.removeEventListener("storage", cb);
+      };
+    },
+    () => getStoredUILocale(),
+    () => "auto"
+  );
+  const locale = stored === "auto" ? detectLocale() : stored;
+  return getStrings(locale);
 }
+
