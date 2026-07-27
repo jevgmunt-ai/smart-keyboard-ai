@@ -2,11 +2,13 @@ import TextEditor from "@/components/TextEditor";
 import AIToolbar from "@/components/AIToolbar";
 import KeyboardLayout from "@/components/KeyboardLayout";
 import { useAIKeyboard } from "@/hooks/useAIKeyboard";
-import { useI18n } from "@/lib/i18n";
+import { useI18n, SUPPORTED_UI_LOCALES, getStoredUILocale, setStoredUILocale } from "@/lib/i18n";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
-import { LogOut } from "lucide-react";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { LogOut, Globe } from "lucide-react";
 import logo from "@/assets/logo.png";
+
 
 const Index = () => {
   const {
