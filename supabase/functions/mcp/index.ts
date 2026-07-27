@@ -121,7 +121,7 @@ var rewrite_default = defineTool4({
 });
 
 // src/lib/mcp/index.ts
-var projectRef = "zejcmnmpsyqqabazekse";
+var projectRef = "eixrexdrdmrxdahajsrt";
 var mcp_default = defineMcp({
   name: "smarttype-ai-keyboard",
   title: "SmartType AI Keyboard",
