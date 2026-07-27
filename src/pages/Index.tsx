@@ -43,14 +43,28 @@ const Index = () => {
           </h1>
           <p className="text-[10px] text-muted-foreground">{t.headerSubtitle}</p>
         </div>
+        <Select value={getStoredUILocale()} onValueChange={(v) => setStoredUILocale(v)}>
+          <SelectTrigger aria-label="UI language" className="w-[120px] h-8 text-xs bg-card border-border">
+            <Globe className="h-3.5 w-3.5 mr-1" />
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent className="max-h-[300px]">
+            {SUPPORTED_UI_LOCALES.map((l) => (
+              <SelectItem key={l.code} value={l.code} className="text-xs">
+                {l.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
         <Button
           variant="ghost"
           size="icon"
-          aria-label="Odhlásit se"
+          aria-label="Sign out"
           onClick={() => supabase.auth.signOut()}
         >
           <LogOut className="h-4 w-4" />
         </Button>
+
       </header>
 
       <main className="flex-1 flex flex-col min-h-0">
