@@ -1,6 +1,6 @@
-// Shared helper: calls the public ai-keyboard edge function so MCP tools
-// reuse the exact same server-side prompts, validation, and rate limits.
-// Env is read lazily inside the handler — the MCP entry must stay import-safe.
+// Shared helper: calls the ai-keyboard edge function. The MCP entry uses OAuth,
+// so tool handlers forward the caller's verified access token so RLS/JWT
+// checks in the edge function run as that user.
 
 type Payload = {
   action: "grammar" | "translate" | "tone" | "rewrite";
@@ -9,11 +9,14 @@ type Payload = {
   tone?: "formal" | "friendly" | "professional";
 };
 
-export async function callAiKeyboard(payload: Payload): Promise<string> {
+export async function callAiKeyboard(payload: Payload, userToken: string): Promise<string> {
   const supabaseUrl = process.env.SUPABASE_URL;
   const anonKey = process.env.SUPABASE_PUBLISHABLE_KEY ?? process.env.SUPABASE_ANON_KEY;
   if (!supabaseUrl || !anonKey) {
     throw new Error("Backend not configured");
+  }
+  if (!userToken) {
+    throw new Error("Missing user token");
   }
 
   const res = await fetch(`${supabaseUrl}/functions/v1/ai-keyboard`, {
@@ -21,7 +24,7 @@ export async function callAiKeyboard(payload: Payload): Promise<string> {
     headers: {
       "Content-Type": "application/json",
       apikey: anonKey,
-      Authorization: `Bearer ${anonKey}`,
+      Authorization: `Bearer ${userToken}`,
     },
     body: JSON.stringify(payload),
   });

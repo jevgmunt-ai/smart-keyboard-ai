@@ -14,8 +14,11 @@ export default defineTool({
       .describe("Cílový tón: formal, friendly nebo professional."),
   },
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: true },
-  handler: async ({ text, tone }) => {
-    const result = await callAiKeyboard({ action: "tone", text, tone });
+  handler: async ({ text, tone }, ctx) => {
+    if (!ctx.isAuthenticated()) {
+      return { content: [{ type: "text", text: "Not authenticated" }], isError: true };
+    }
+    const result = await callAiKeyboard({ action: "tone", text, tone }, ctx.getToken());
     return { content: [{ type: "text", text: result }], structuredContent: { result } };
   },
 });

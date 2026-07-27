@@ -8,14 +8,14 @@ export default defineTool({
   description:
     "Opraví gramatické, pravopisné a interpunkční chyby v zadaném textu. Zachovává původní jazyk a význam. Vrací pouze opravený text.",
   inputSchema: {
-    text: z
-      .string()
-      .min(1)
-      .describe("Text, ve kterém se mají opravit gramatické chyby (max 5000 znaků)."),
+    text: z.string().min(1).describe("Text, ve kterém se mají opravit gramatické chyby (max 5000 znaků)."),
   },
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: true },
-  handler: async ({ text }) => {
-    const result = await callAiKeyboard({ action: "grammar", text });
+  handler: async ({ text }, ctx) => {
+    if (!ctx.isAuthenticated()) {
+      return { content: [{ type: "text", text: "Not authenticated" }], isError: true };
+    }
+    const result = await callAiKeyboard({ action: "grammar", text }, ctx.getToken());
     return { content: [{ type: "text", text: result }], structuredContent: { result } };
   },
 });
