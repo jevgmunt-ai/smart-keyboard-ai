@@ -14,9 +14,11 @@ const SYSTEM_PROMPTS: Record<string, string> = {
     "You are a professional translator. Translate the given text to the specified target language. Return ONLY the translated text, nothing else. Maintain the tone and meaning.",
   tone:
     "You are a writing style assistant. Rewrite the given text in the specified tone/style. Return ONLY the rewritten text, nothing else. Preserve the original language and meaning.",
+  rewrite:
+    "You are a paragraph rewriter. Rewrite the given paragraph to improve clarity, flow and word choice while preserving the original meaning and language. Return ONLY the rewritten paragraph, nothing else.",
 };
 
-const ALLOWED_ACTIONS = new Set(["grammar", "translate", "tone"]);
+const ALLOWED_ACTIONS = new Set(["grammar", "translate", "tone", "rewrite"]);
 const ALLOWED_LANGUAGES = new Set([
   "en", "cs", "de", "fr", "es", "it", "pt", "pl", "sk", "ru", "uk",
   "nl", "sv", "no", "da", "fi", "hu", "ro", "bg", "el", "tr", "ar",
