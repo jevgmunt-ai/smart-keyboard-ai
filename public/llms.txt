@@ -1,0 +1,9 @@
+# AI Klávesnice (SmartType AI Keyboard)
+
+> Chytrá AI klávesnice pro iOS a Android s kontrolou gramatiky, kontextovým překladem do 50+ jazyků a úpravou tónu textu v reálném čase.
+
+AI Klávesnice je mobilní aplikace (Capacitor) s webovým prototypem. Uživatelé píší text ve virtuální klávesnici a jedním tapnutím spustí AI akce: opravu gramatiky, překlad nebo změnu tónu (formální / přátelský / profesionální).
+
+## Pages
+
+- [Domů](/): Prototyp AI klávesnice — editor textu, virtuální QWERTY klávesnice a AI panel pro gramatiku, překlad a tón.
