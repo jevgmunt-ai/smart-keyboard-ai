@@ -7,8 +7,8 @@
 @layer base {
   :root {
     /* Cyber-minimal: deep purple-black background, lime + blue accents */
-    --background: 90 70% 88%;
-    --foreground: 270 60% 12%;
+    --background: 270 90% 6%;
+    --foreground: 0 0% 100%;
 
     --card: 270 60% 10%;
     --card-foreground: 0 0% 100%;
@@ -58,8 +58,8 @@
   }
 
   .dark {
-    --background: 90 70% 88%;
-    --foreground: 270 60% 12%;
+    --background: 270 90% 6%;
+    --foreground: 0 0% 100%;
     --card: 270 60% 10%;
     --card-foreground: 0 0% 100%;
     --popover: 270 60% 10%;
