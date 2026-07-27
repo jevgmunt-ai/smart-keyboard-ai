@@ -48,11 +48,7 @@ export default function TextEditor({ text, onChange, correctedText, isProcessing
             ${isProcessing ? "opacity-50" : "opacity-100"}
           `}
           style={{ minHeight: 120, userSelect: "text", color: 'hsl(270 60% 12%)' }}
-            focus:outline-none selection:bg-primary/30
-            font-[inherit] transition-opacity duration-200
-            ${isProcessing ? "opacity-50" : "opacity-100"}
-          `}
-          style={{ minHeight: 120, userSelect: "text" }}
+          readOnly={isProcessing}
           readOnly={isProcessing}
         />
 
