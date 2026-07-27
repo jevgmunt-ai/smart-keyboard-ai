@@ -2,6 +2,7 @@ import TextEditor from "@/components/TextEditor";
 import AIToolbar from "@/components/AIToolbar";
 import KeyboardLayout from "@/components/KeyboardLayout";
 import { useAIKeyboard } from "@/hooks/useAIKeyboard";
+import { useI18n } from "@/lib/i18n";
 import logo from "@/assets/logo.png";
 
 const Index = () => {
