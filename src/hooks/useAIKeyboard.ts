@@ -28,8 +28,8 @@ export function useAIKeyboard() {
     async (action: AIAction, options?: { language?: string; tone?: ToneStyle }) => {
       if (!text.trim()) {
         toast({
-          title: "Prázdný text",
-          description: "Napište nějaký text před použitím AI funkce.",
+          title: t.emptyTextTitle,
+          description: t.emptyTextDesc,
           variant: "destructive",
         });
         return;
@@ -56,29 +56,29 @@ export function useAIKeyboard() {
         if (data?.result) {
           setCorrectedText(data.result);
           toast({
-            title: action === "grammar" ? "✨ Gramatika opravena" :
-                   action === "translate" ? "🌍 Text přeložen" :
-                   "✍️ Tón upraven",
-            description: "Text byl úspěšně zpracován.",
+            title: action === "grammar" ? t.toastGrammar :
+                   action === "translate" ? t.toastTranslate :
+                   t.toastTone,
+            description: t.toastSuccess,
           });
         }
       } catch (err: any) {
         console.error("AI error:", err);
-        const message = err?.message || "Neznámá chyba";
-        
+        const message = err?.message || "Error";
+
         if (message.includes("429")) {
-          toast({ title: "Příliš mnoho požadavků", description: "Zkuste to znovu za chvíli.", variant: "destructive" });
+          toast({ title: t.errRate, description: t.errRateDesc, variant: "destructive" });
         } else if (message.includes("402")) {
-          toast({ title: "Nedostatek kreditů", description: "Doplňte kredity v nastavení.", variant: "destructive" });
+          toast({ title: t.errCredits, description: t.errCreditsDesc, variant: "destructive" });
         } else {
-          toast({ title: "Chyba AI", description: message, variant: "destructive" });
+          toast({ title: t.errGeneric, description: message, variant: "destructive" });
         }
       } finally {
         setIsLoading(false);
         setLoadingAction(null);
       }
     },
-    [text, selectedLanguage, selectedTone, toast]
+    [text, selectedLanguage, selectedTone, toast, t]
   );
 
   return {
