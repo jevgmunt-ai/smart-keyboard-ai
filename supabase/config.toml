@@ -1,1 +1,4 @@
 project_id = "zejcmnmpsyqqabazekse"
+
+[functions.process-email-queue]
+verify_jwt = true
