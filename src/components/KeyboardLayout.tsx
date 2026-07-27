@@ -84,10 +84,10 @@ export default function KeyboardLayout({ onKeyPress }: KeyboardLayoutProps) {
         </button>
         <button
           onPointerDown={() => onKeyPress(" ")}
-          aria-label="Mezerník"
+          aria-label={t.spaceKey}
           className="flex-1 h-[42px] rounded-md bg-keyboard-key text-muted-foreground text-sm font-medium shadow-[0_2px_0_hsl(var(--key-shadow))] active:scale-[0.99] active:shadow-none"
         >
-          mezerník
+          {t.spaceKey}
         </button>
         <button
           onPointerDown={() => onKeyPress("\n")}
