@@ -25,6 +25,12 @@ export default function AIToolbar({
   selectedTone,
   onToneChange,
 }: AIToolbarProps) {
+  const t = useI18n();
+  const TONES: { value: ToneStyle; label: string }[] = [
+    { value: "formal", label: t.formal },
+    { value: "friendly", label: t.friendly },
+    { value: "professional", label: t.professional },
+  ];
   return (
     <div className="w-full bg-card border-t border-border px-3 py-2 space-y-2">
       {/* AI action buttons */}
@@ -41,7 +47,7 @@ export default function AIToolbar({
           ) : (
             <Sparkles className="h-3.5 w-3.5" />
           )}
-          Gramatika
+          {t.grammar}
         </Button>
 
         <Button
@@ -56,7 +62,7 @@ export default function AIToolbar({
           ) : (
             <Languages className="h-3.5 w-3.5" />
           )}
-          Přeložit
+          {t.translate}
         </Button>
 
         <LanguageSelector value={selectedLanguage} onChange={onLanguageChange} />
@@ -65,7 +71,7 @@ export default function AIToolbar({
       {/* Tone selector */}
       <div className="flex items-center gap-2">
         <PenLine className="h-3.5 w-3.5 text-muted-foreground" />
-        <span className="text-xs text-muted-foreground mr-1">Tón:</span>
+        <span className="text-xs text-muted-foreground mr-1">{t.toneLabel}</span>
         {TONES.map((tone) => (
           <Button
             key={tone.value}
