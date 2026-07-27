@@ -18,6 +18,7 @@ interface KeyboardLayoutProps {
 }
 
 export default function KeyboardLayout({ onKeyPress }: KeyboardLayoutProps) {
+  const t = useI18n();
   const [shifted, setShifted] = useState(false);
   const [pressedKey, setPressedKey] = useState<string | null>(null);
   const rows = shifted ? ROWS_UPPER : ROWS_LOWER;
