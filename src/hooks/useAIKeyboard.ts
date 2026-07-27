@@ -2,6 +2,7 @@ import { useState, useCallback } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import type { AIAction, ToneStyle } from "@/components/AIToolbar";
 import { useToast } from "@/hooks/use-toast";
+import { useI18n } from "@/lib/i18n";
 
 export function useAIKeyboard() {
   const [text, setText] = useState("");
@@ -11,6 +12,7 @@ export function useAIKeyboard() {
   const [selectedLanguage, setSelectedLanguage] = useState("en");
   const [selectedTone, setSelectedTone] = useState<ToneStyle>("formal");
   const { toast } = useToast();
+  const t = useI18n();
 
   const handleKeyPress = useCallback((key: string) => {
     if (key === "Backspace") {
