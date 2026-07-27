@@ -2,6 +2,7 @@ import TextEditor from "@/components/TextEditor";
 import AIToolbar from "@/components/AIToolbar";
 import KeyboardLayout from "@/components/KeyboardLayout";
 import { useAIKeyboard } from "@/hooks/useAIKeyboard";
+import { useI18n } from "@/lib/i18n";
 import logo from "@/assets/logo.png";
 
 const Index = () => {
@@ -18,6 +19,7 @@ const Index = () => {
     handleKeyPress,
     handleAIAction,
   } = useAIKeyboard();
+  const t = useI18n();
 
   return (
     <div className="flex flex-col h-[100dvh] bg-background safe-area-top">
@@ -34,7 +36,7 @@ const Index = () => {
           <h1 className="text-sm font-semibold tracking-tight">
             SmartType AI Keyboard
           </h1>
-          <p className="text-[10px] text-muted-foreground">Gramatika · Překlad · Tón</p>
+          <p className="text-[10px] text-muted-foreground">{t.headerSubtitle}</p>
         </div>
       </header>
 

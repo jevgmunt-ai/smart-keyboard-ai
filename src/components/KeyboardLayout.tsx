@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useI18n } from "@/lib/i18n";
 
 const ROWS_LOWER = [
   ["q", "w", "e", "r", "t", "y", "u", "i", "o", "p"],
@@ -17,6 +18,7 @@ interface KeyboardLayoutProps {
 }
 
 export default function KeyboardLayout({ onKeyPress }: KeyboardLayoutProps) {
+  const t = useI18n();
   const [shifted, setShifted] = useState(false);
   const [pressedKey, setPressedKey] = useState<string | null>(null);
   const rows = shifted ? ROWS_UPPER : ROWS_LOWER;
@@ -82,10 +84,10 @@ export default function KeyboardLayout({ onKeyPress }: KeyboardLayoutProps) {
         </button>
         <button
           onPointerDown={() => onKeyPress(" ")}
-          aria-label="Mezerník"
+          aria-label={t.spaceKey}
           className="flex-1 h-[42px] rounded-md bg-keyboard-key text-muted-foreground text-sm font-medium shadow-[0_2px_0_hsl(var(--key-shadow))] active:scale-[0.99] active:shadow-none"
         >
-          mezerník
+          {t.spaceKey}
         </button>
         <button
           onPointerDown={() => onKeyPress("\n")}
