@@ -66,10 +66,11 @@ interface LanguageSelectorProps {
 }
 
 export default function LanguageSelector({ value, onChange }: LanguageSelectorProps) {
+  const t = useI18n();
   return (
     <Select value={value} onValueChange={onChange}>
-      <SelectTrigger aria-label="Vybrat cílový jazyk pro překlad" className="w-[130px] h-8 text-xs bg-card border-border">
-        <SelectValue placeholder="Jazyk" />
+      <SelectTrigger aria-label={t.languageAriaLabel} className="w-[130px] h-8 text-xs bg-card border-border">
+        <SelectValue placeholder={t.languagePlaceholder} />
       </SelectTrigger>
       <SelectContent className="max-h-[300px]">
         {LANGUAGES.map((lang) => (
