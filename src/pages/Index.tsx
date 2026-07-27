@@ -3,6 +3,9 @@ import AIToolbar from "@/components/AIToolbar";
 import KeyboardLayout from "@/components/KeyboardLayout";
 import { useAIKeyboard } from "@/hooks/useAIKeyboard";
 import { useI18n } from "@/lib/i18n";
+import { supabase } from "@/integrations/supabase/client";
+import { Button } from "@/components/ui/button";
+import { LogOut } from "lucide-react";
 import logo from "@/assets/logo.png";
 
 const Index = () => {
