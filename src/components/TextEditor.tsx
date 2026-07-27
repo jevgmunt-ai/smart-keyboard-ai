@@ -34,8 +34,8 @@ export default function TextEditor({ text, onChange, correctedText, isProcessing
         ref={textareaRef}
         value={text}
         onChange={(e) => onChange(e.target.value)}
-        placeholder="Začněte psát nebo použijte klávesnici níže..."
-        aria-label="Textové pole pro psaní a úpravy pomocí AI"
+        placeholder={t.textareaPlaceholder}
+        aria-label={t.textareaAriaLabel}
         className={`
           flex-1 w-full resize-none bg-transparent px-4 py-3
           text-base leading-relaxed placeholder:text-muted-foreground/50
