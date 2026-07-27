@@ -22,15 +22,18 @@ const Index = () => {
   return (
     <div className="flex flex-col h-[100dvh] bg-background safe-area-top">
       {/* Header */}
-      <header className="flex items-center justify-between gap-3 px-4 py-3 border-b border-border bg-card">
+      <header className="flex items-center gap-2.5 px-4 py-3 border-b border-border bg-card">
         <img
           src={logo}
           alt="AI SmartType logo"
-          width={200}
-          height={64}
-          className="h-9 w-auto object-contain"
+          width={32}
+          height={32}
+          className="h-8 w-8 rounded-lg object-contain"
         />
-        <p className="text-[10px] text-muted-foreground text-right">Gramatika · Překlad · Tón</p>
+        <div>
+          <h1 className="text-sm font-semibold tracking-tight">AI SmartType</h1>
+          <p className="text-[10px] text-muted-foreground">Gramatika · Překlad · Tón</p>
+        </div>
       </header>
 
       {/* Text editor area */}
