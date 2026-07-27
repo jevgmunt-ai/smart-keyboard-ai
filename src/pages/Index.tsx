@@ -36,7 +36,7 @@ const Index = () => {
           <h1 className="text-sm font-semibold tracking-tight">
             SmartType AI Keyboard
           </h1>
-          <p className="text-[10px] text-muted-foreground">Gramatika · Překlad · Tón</p>
+          <p className="text-[10px] text-muted-foreground">{t.headerSubtitle}</p>
         </div>
       </header>
 
