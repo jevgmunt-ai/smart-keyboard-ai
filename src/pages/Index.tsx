@@ -25,13 +25,13 @@ const Index = () => {
       <header className="flex items-center gap-2.5 px-4 py-3 border-b border-border bg-card">
         <img
           src={logo}
-          alt="AI Klávesnice logo"
+          alt="AI SmartType logo"
           width={32}
           height={32}
           className="h-8 w-8 rounded-lg object-contain"
         />
         <div>
-          <h1 className="text-sm font-semibold tracking-tight">AI Klávesnice</h1>
+          <h1 className="text-sm font-semibold tracking-tight">AI SmartType</h1>
           <p className="text-[10px] text-muted-foreground">Gramatika · Překlad · Tón</p>
         </div>
       </header>
