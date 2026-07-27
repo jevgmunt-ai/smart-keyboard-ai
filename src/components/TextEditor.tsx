@@ -49,7 +49,6 @@ export default function TextEditor({ text, onChange, correctedText, isProcessing
           `}
           style={{ minHeight: 120, userSelect: "text", color: 'hsl(270 60% 12%)' }}
           readOnly={isProcessing}
-          readOnly={isProcessing}
         />
 
         {/* Character count */}
