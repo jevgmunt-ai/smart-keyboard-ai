@@ -31,32 +31,36 @@ const Index = () => {
           className="h-8 w-8 rounded-lg object-contain"
         />
         <div>
-          <h1 className="text-sm font-semibold tracking-tight">SmartType AI Keyboard</h1>
+          <h1 className="text-sm font-semibold tracking-tight">
+            SmartType AI Keyboard — Inteligentní opravy a překlady
+          </h1>
           <p className="text-[10px] text-muted-foreground">Gramatika · Překlad · Tón</p>
         </div>
       </header>
 
-      {/* Text editor area */}
-      <TextEditor
-        text={text}
-        onChange={setText}
-        correctedText={correctedText}
-        isProcessing={isLoading}
-      />
+      <main className="flex-1 flex flex-col min-h-0">
+        {/* Text editor area */}
+        <TextEditor
+          text={text}
+          onChange={setText}
+          correctedText={correctedText}
+          isProcessing={isLoading}
+        />
 
-      {/* AI Toolbar */}
-      <AIToolbar
-        onAction={handleAIAction}
-        isLoading={isLoading}
-        loadingAction={loadingAction}
-        selectedLanguage={selectedLanguage}
-        onLanguageChange={setSelectedLanguage}
-        selectedTone={selectedTone}
-        onToneChange={setSelectedTone}
-      />
+        {/* AI Toolbar */}
+        <AIToolbar
+          onAction={handleAIAction}
+          isLoading={isLoading}
+          loadingAction={loadingAction}
+          selectedLanguage={selectedLanguage}
+          onLanguageChange={setSelectedLanguage}
+          selectedTone={selectedTone}
+          onToneChange={setSelectedTone}
+        />
 
-      {/* Virtual Keyboard */}
-      <KeyboardLayout onKeyPress={handleKeyPress} />
+        {/* Virtual Keyboard */}
+        <KeyboardLayout onKeyPress={handleKeyPress} />
+      </main>
     </div>
   );
 };

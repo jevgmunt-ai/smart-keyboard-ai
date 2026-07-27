@@ -50,6 +50,7 @@ export default function KeyboardLayout({ onKeyPress }: KeyboardLayoutProps) {
               <button
                 key={key}
                 onPointerDown={() => handleKey(key)}
+                aria-label={key === "⇧" ? "Shift" : key === "⌫" ? "Backspace" : key}
                 className={`
                   font-mono-key flex items-center justify-center rounded-md
                   text-sm font-medium select-none transition-all duration-75
@@ -74,18 +75,21 @@ export default function KeyboardLayout({ onKeyPress }: KeyboardLayoutProps) {
       <div className="flex justify-center gap-[3px] mt-[2px]">
         <button
           onPointerDown={() => onKeyPress("123")}
+          aria-label="Číslice a symboly"
           className="min-w-[42px] h-[42px] rounded-md bg-secondary text-secondary-foreground text-xs font-medium"
         >
           123
         </button>
         <button
           onPointerDown={() => onKeyPress(" ")}
+          aria-label="Mezerník"
           className="flex-1 h-[42px] rounded-md bg-keyboard-key text-muted-foreground text-sm font-medium shadow-[0_2px_0_hsl(var(--key-shadow))] active:scale-[0.99] active:shadow-none"
         >
           mezerník
         </button>
         <button
           onPointerDown={() => onKeyPress("\n")}
+          aria-label="Enter"
           className="min-w-[70px] h-[42px] rounded-md bg-primary text-primary-foreground text-sm font-semibold"
         >
           ↵
