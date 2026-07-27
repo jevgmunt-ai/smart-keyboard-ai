@@ -29,8 +29,8 @@ export default function TextEditor({ text, onChange, correctedText, isProcessing
 
   return (
     <div className="flex-1 flex flex-col p-3">
-      <div className="flex-1 flex flex-col relative rounded-3xl border-2 border-accent/25 bg-accent/5 p-5 pt-8">
-        <div className="absolute top-3 left-4 text-[10px] font-black tracking-widest uppercase text-primary/50">
+      <div className="flex-1 flex flex-col relative rounded-3xl border-2 border-accent/25 p-5 pt-8" style={{ backgroundColor: 'hsl(90 70% 85%)' }}>
+        <div className="absolute top-3 left-4 text-[10px] font-black tracking-widest uppercase" style={{ color: 'hsl(270 60% 25%)' }}>
           Live Input
         </div>
 
@@ -42,7 +42,12 @@ export default function TextEditor({ text, onChange, correctedText, isProcessing
           aria-label={t.textareaAriaLabel}
           className={`
             flex-1 w-full resize-none bg-transparent
-            text-base leading-relaxed placeholder:text-muted-foreground/50 text-foreground
+            text-base leading-relaxed placeholder:opacity-50
+            focus:outline-none selection:bg-primary/30
+            font-[inherit] transition-opacity duration-200
+            ${isProcessing ? "opacity-50" : "opacity-100"}
+          `}
+          style={{ minHeight: 120, userSelect: "text", color: 'hsl(270 60% 12%)' }}
             focus:outline-none selection:bg-primary/30
             font-[inherit] transition-opacity duration-200
             ${isProcessing ? "opacity-50" : "opacity-100"}
