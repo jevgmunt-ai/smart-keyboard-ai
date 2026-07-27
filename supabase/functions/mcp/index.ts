@@ -3,25 +3,28 @@
 // supabase function: mcp
 // Bundled from src/lib/mcp/index.ts by @lovable.dev/mcp-js.
 // src/lib/mcp/index.ts
-import { defineMcp } from "npm:@lovable.dev/mcp-js@0.24.0";
+import { auth, defineMcp } from "npm:@lovable.dev/mcp-js@0.24.0";
 
 // src/lib/mcp/tools/grammar.ts
 import { defineTool } from "npm:@lovable.dev/mcp-js@0.24.0";
 import { z } from "npm:zod@^3.25.76";
 
 // src/lib/mcp/tools/_gateway.ts
-async function callAiKeyboard(payload) {
+async function callAiKeyboard(payload, userToken) {
   const supabaseUrl = process.env.SUPABASE_URL;
   const anonKey = process.env.SUPABASE_PUBLISHABLE_KEY ?? process.env.SUPABASE_ANON_KEY;
   if (!supabaseUrl || !anonKey) {
     throw new Error("Backend not configured");
+  }
+  if (!userToken) {
+    throw new Error("Missing user token");
   }
   const res = await fetch(`${supabaseUrl}/functions/v1/ai-keyboard`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
       apikey: anonKey,
-      Authorization: `Bearer ${anonKey}`
+      Authorization: `Bearer ${userToken}`
     },
     body: JSON.stringify(payload)
   });
@@ -44,8 +47,11 @@ var grammar_default = defineTool({
     text: z.string().min(1).describe("Text, ve kter\xE9m se maj\xED opravit gramatick\xE9 chyby (max 5000 znak\u016F).")
   },
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: true },
-  handler: async ({ text }) => {
-    const result = await callAiKeyboard({ action: "grammar", text });
+  handler: async ({ text }, ctx) => {
+    if (!ctx.isAuthenticated()) {
+      return { content: [{ type: "text", text: "Not authenticated" }], isError: true };
+    }
+    const result = await callAiKeyboard({ action: "grammar", text }, ctx.getToken());
     return { content: [{ type: "text", text: result }], structuredContent: { result } };
   }
 });
@@ -64,8 +70,11 @@ var translate_default = defineTool2({
     )
   },
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: true },
-  handler: async ({ text, language }) => {
-    const result = await callAiKeyboard({ action: "translate", text, language });
+  handler: async ({ text, language }, ctx) => {
+    if (!ctx.isAuthenticated()) {
+      return { content: [{ type: "text", text: "Not authenticated" }], isError: true };
+    }
+    const result = await callAiKeyboard({ action: "translate", text, language }, ctx.getToken());
     return { content: [{ type: "text", text: result }], structuredContent: { result } };
   }
 });
@@ -82,8 +91,11 @@ var tone_default = defineTool3({
     tone: z3.enum(["formal", "friendly", "professional"]).describe("C\xEDlov\xFD t\xF3n: formal, friendly nebo professional.")
   },
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: true },
-  handler: async ({ text, tone }) => {
-    const result = await callAiKeyboard({ action: "tone", text, tone });
+  handler: async ({ text, tone }, ctx) => {
+    if (!ctx.isAuthenticated()) {
+      return { content: [{ type: "text", text: "Not authenticated" }], isError: true };
+    }
+    const result = await callAiKeyboard({ action: "tone", text, tone }, ctx.getToken());
     return { content: [{ type: "text", text: result }], structuredContent: { result } };
   }
 });
@@ -99,18 +111,26 @@ var rewrite_default = defineTool4({
     text: z4.string().min(1).describe("Odstavec k p\u0159eps\xE1n\xED (max 5000 znak\u016F).")
   },
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: true },
-  handler: async ({ text }) => {
-    const result = await callAiKeyboard({ action: "rewrite", text });
+  handler: async ({ text }, ctx) => {
+    if (!ctx.isAuthenticated()) {
+      return { content: [{ type: "text", text: "Not authenticated" }], isError: true };
+    }
+    const result = await callAiKeyboard({ action: "rewrite", text }, ctx.getToken());
     return { content: [{ type: "text", text: result }], structuredContent: { result } };
   }
 });
 
 // src/lib/mcp/index.ts
+var projectRef = "zejcmnmpsyqqabazekse";
 var mcp_default = defineMcp({
   name: "smarttype-ai-keyboard",
   title: "SmartType AI Keyboard",
-  version: "0.1.0",
-  instructions: "N\xE1stroje pro SmartType AI kl\xE1vesnici. Pou\u017Eij `fix_grammar` pro opravu gramatiky, `translate_text` pro p\u0159eklad mezi 30+ jazyky, `change_tone` pro zm\u011Bnu t\xF3nu (formal/friendly/professional) a `rewrite_paragraph` pro p\u0159epis odstavce. V\u0161echny n\xE1stroje pracuj\xED s textem do 5000 znak\u016F.",
+  version: "0.2.0",
+  instructions: "N\xE1stroje pro SmartType AI kl\xE1vesnici. Pou\u017Eij `fix_grammar` pro opravu gramatiky, `translate_text` pro p\u0159eklad mezi 30+ jazyky, `change_tone` pro zm\u011Bnu t\xF3nu (formal/friendly/professional) a `rewrite_paragraph` pro p\u0159epis odstavce. Volaj\xEDc\xED mus\xED b\xFDt p\u0159ihl\xE1\u0161en\xFD u\u017Eivatel SmartType.",
+  auth: auth.oauth.issuer({
+    issuer: `https://${projectRef}.supabase.co/auth/v1`,
+    acceptedAudiences: "authenticated"
+  }),
   tools: [grammar_default, translate_default, tone_default, rewrite_default]
 });
 

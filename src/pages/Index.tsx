@@ -3,6 +3,9 @@ import AIToolbar from "@/components/AIToolbar";
 import KeyboardLayout from "@/components/KeyboardLayout";
 import { useAIKeyboard } from "@/hooks/useAIKeyboard";
 import { useI18n } from "@/lib/i18n";
+import { supabase } from "@/integrations/supabase/client";
+import { Button } from "@/components/ui/button";
+import { LogOut } from "lucide-react";
 import logo from "@/assets/logo.png";
 
 const Index = () => {
@@ -32,12 +35,20 @@ const Index = () => {
           height={32}
           className="h-8 w-8 rounded-lg object-contain"
         />
-        <div>
+        <div className="flex-1">
           <h1 className="text-sm font-semibold tracking-tight">
             SmartType AI Keyboard
           </h1>
           <p className="text-[10px] text-muted-foreground">{t.headerSubtitle}</p>
         </div>
+        <Button
+          variant="ghost"
+          size="icon"
+          aria-label="Odhlásit se"
+          onClick={() => supabase.auth.signOut()}
+        >
+          <LogOut className="h-4 w-4" />
+        </Button>
       </header>
 
       <main className="flex-1 flex flex-col min-h-0">
