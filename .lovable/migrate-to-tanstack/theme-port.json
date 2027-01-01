@@ -1,0 +1,119 @@
+{
+  "customizations": [
+    {
+      "token": "cyber-minimal shadcn palette (:root)",
+      "source": "src/index.css",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "cyber-minimal shadcn palette (.dark)",
+      "source": "src/index.css",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "--radius: 1rem",
+      "source": "src/index.css",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "--keyboard-bg",
+      "source": "src/index.css",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "--keyboard-key",
+      "source": "src/index.css",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "--key-bg",
+      "source": "src/index.css",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "--key-shadow",
+      "source": "src/index.css",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "--key-active",
+      "source": "src/index.css",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "bg-keyboard-bg",
+      "source": "tailwind.config.ts",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "bg-keyboard-key",
+      "source": "tailwind.config.ts",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "keyboard-shadow colour",
+      "source": "tailwind.config.ts",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "keyboard-active colour",
+      "source": "tailwind.config.ts",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "sidebar-background colour mapping",
+      "source": "tailwind.config.ts",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "font Plus Jakarta Sans (--font-sans)",
+      "source": "src/index.css",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "font JetBrains Mono (--font-mono)",
+      "source": "src/index.css",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "keyframes key-press / animate-key-press",
+      "source": "tailwind.config.ts",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "keyframes pulse-glow / animate-pulse-glow",
+      "source": "tailwind.config.ts",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "keyframes accordion-down/up",
+      "source": "tailwind.config.ts",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "font-mono-key",
+      "source": "src/index.css",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "safe-area-bottom",
+      "source": "src/index.css",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "safe-area-top",
+      "source": "src/index.css",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "scrollbar-hide",
+      "source": "src/index.css",
+      "reappliedIn": "src/styles.css"
+    },
+    {
+      "token": "body tap-highlight/user-select rules",
+      "source": "src/index.css",
+      "reappliedIn": "src/styles.css"
+    }
+  ]
+}

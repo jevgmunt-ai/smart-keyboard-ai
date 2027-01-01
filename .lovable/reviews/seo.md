@@ -1,11 +1,11 @@
 # Kontrola SEO SmartType
 
-2 nálezy mají stav failing. Dvě opravy adres byly ověřeny v náhledu a označeny fixed; čekají na zveřejnění a další kontrolu. Odlišné popisky jednotlivých stránek vyžadují schválení změny způsobu zobrazování webu.
+0 nálezů má stav failing. Čtyři opravy jsou označené fixed a čekají na zveřejnění a další kontrolu.
 
 | Finding | Level | State |
 |---|---|---|
-| Search listings reuse the homepage details | mid | failing |
-| Shared links show the homepage preview everywhere | mid | failing |
+| Search listings reuse the homepage details | mid | fixed |
+| Shared links show the homepage preview everywhere | mid | fixed |
 | Crawler rules need attention | mid | fixed |
 | Sitemap needs attention | mid | fixed |
 | Public page content is clear | mid | passing |
@@ -29,4 +29,4 @@ Google Search Console není připojena, proto nebylo možné potvrdit indexaci a
 - Odkaz na seznam stránek, adresy v něm, hlavní adresa webu a adresa ve strukturovaném popisu aplikace nyní používají zveřejněnou doménu SmartType.
 - Logo přihlašovací obrazovky má popis „Logo SmartType AI Keyboard“.
 - Přihlášení zůstává povinné a žádné soukromé texty ani nástroje nebyly zpřístupněny.
-- Změna názvu stránky pouze v prohlížeči by nevyřešila popisky pro všechny vyhledávače a sdílení. Odlišné popisky a náhledy jednotlivých stránek proto zůstávají otevřené; vyžadují schválení přechodu na serverové vykreslování.
+- Po schváleném přechodu na serverové vykreslování má hlavní stránka, přihlášení i přepisovač odstavců vlastní název, popis, hlavní adresu a náhled pro sdílení přímo v odeslané stránce. Stránka souhlasu s připojením aplikace je označena tak, aby ji vyhledávače neindexovaly.

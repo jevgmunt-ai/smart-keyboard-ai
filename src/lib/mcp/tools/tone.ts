@@ -18,7 +18,7 @@ export default defineTool({
     if (!ctx.isAuthenticated()) {
       return { content: [{ type: "text", text: "Not authenticated" }], isError: true };
     }
-    const result = await callAiKeyboard({ action: "tone", text, tone }, ctx.getToken());
+    const result = await callAiKeyboard({ action: "tone", text, tone }, ctx.getToken() ?? "");
     return { content: [{ type: "text", text: result }], structuredContent: { result } };
   },
 });

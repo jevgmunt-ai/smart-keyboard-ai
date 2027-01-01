@@ -1,0 +1,227 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ * --popover colours dropdown, select, menu and popover panels and follows --card;
+ * --accent colours their highlighted item.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-ring-offset-background: hsl(var(--background));
+  --color-keyboard-bg: hsl(var(--keyboard-bg));
+  --color-keyboard-key: hsl(var(--key-bg));
+  --color-keyboard-shadow: hsl(var(--key-shadow));
+  --color-keyboard-active: hsl(var(--key-active));
+  --color-sidebar: hsl(var(--sidebar-background));
+  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
+  --color-sidebar-primary: hsl(var(--sidebar-primary));
+  --color-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
+  --color-sidebar-accent: hsl(var(--sidebar-accent));
+  --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
+  --color-sidebar-border: hsl(var(--sidebar-border));
+  --color-sidebar-ring: hsl(var(--sidebar-ring));
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+  --animate-key-press: key-press 0.1s ease-out;
+  --animate-pulse-glow: pulse-glow 2s ease-in-out infinite;
+
+  @keyframes accordion-down {
+    from { height: 0; }
+    to { height: var(--radix-accordion-content-height); }
+  }
+  @keyframes accordion-up {
+    from { height: var(--radix-accordion-content-height); }
+    to { height: 0; }
+  }
+  @keyframes key-press {
+    0% { transform: scale(1); box-shadow: 0 2px 0 hsl(var(--key-shadow)); }
+    50% { transform: scale(0.95); box-shadow: 0 0px 0 hsl(var(--key-shadow)); }
+    100% { transform: scale(1); box-shadow: 0 2px 0 hsl(var(--key-shadow)); }
+  }
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 0 0 hsl(var(--primary) / 0); }
+    50% { box-shadow: 0 0 12px 4px hsl(var(--primary) / 0.3); }
+  }
+}
+
+/*
+ * Ported from the pre-migration src/index.css: tokens stay bare HSL channel triplets
+ * (read as hsl(var(--token))), because components also read them inline that way.
+ */
+:root {
+  /* Cyber-minimal: deep purple-black background, lime + blue accents */
+  --background: 270 90% 6%;
+  --foreground: 0 0% 100%;
+
+  --card: 270 60% 10%;
+  --card-foreground: 0 0% 100%;
+
+  --popover: 270 60% 10%;
+  --popover-foreground: 0 0% 100%;
+
+  /* Primary = lime (salad green) */
+  --primary: 71 100% 50%;
+  --primary-foreground: 270 90% 12%;
+
+  /* Secondary = blue */
+  --secondary: 217 91% 60%;
+  --secondary-foreground: 0 0% 100%;
+
+  --muted: 270 40% 15%;
+  --muted-foreground: 260 15% 65%;
+
+  /* Accent = purple */
+  --accent: 265 85% 55%;
+  --accent-foreground: 0 0% 100%;
+
+  --destructive: 0 72% 55%;
+  --destructive-foreground: 0 0% 100%;
+
+  --border: 265 40% 20%;
+  --input: 265 40% 20%;
+  --ring: 71 100% 50%;
+
+  --radius: 1rem;
+
+  /* Keyboard tokens */
+  --keyboard-bg: 270 90% 4%;
+  --keyboard-key: 265 55% 20%;
+  --key-bg: 265 55% 20%;
+  --key-shadow: 0 0% 0%;
+  --key-active: 71 100% 50%;
+
+  --sidebar-background: 270 60% 10%;
+  --sidebar-foreground: 0 0% 100%;
+  --sidebar-primary: 71 100% 50%;
+  --sidebar-primary-foreground: 270 90% 12%;
+  --sidebar-accent: 265 40% 20%;
+  --sidebar-accent-foreground: 0 0% 100%;
+  --sidebar-border: 265 40% 20%;
+  --sidebar-ring: 71 100% 50%;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: 270 90% 6%;
+  --foreground: 0 0% 100%;
+  --card: 270 60% 10%;
+  --card-foreground: 0 0% 100%;
+  --popover: 270 60% 10%;
+  --popover-foreground: 0 0% 100%;
+  --primary: 71 100% 50%;
+  --primary-foreground: 270 90% 12%;
+  --secondary: 217 91% 60%;
+  --secondary-foreground: 0 0% 100%;
+  --muted: 270 40% 15%;
+  --muted-foreground: 260 15% 65%;
+  --accent: 265 85% 55%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 62.8% 45%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 265 40% 20%;
+  --input: 265 40% 20%;
+  --ring: 71 100% 50%;
+  --keyboard-bg: 270 90% 4%;
+  --keyboard-key: 265 55% 20%;
+  --key-bg: 265 55% 20%;
+  --key-shadow: 0 0% 0%;
+  --key-active: 71 100% 50%;
+  --sidebar-background: 270 60% 10%;
+  --sidebar-foreground: 0 0% 100%;
+  --sidebar-primary: 71 100% 50%;
+  --sidebar-primary-foreground: 270 90% 12%;
+  --sidebar-accent: 265 40% 20%;
+  --sidebar-accent-foreground: 0 0% 100%;
+  --sidebar-border: 265 40% 20%;
+  --sidebar-ring: 71 100% 50%;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    user-select: none;
+  }
+
+  /* Tailwind v3 gave buttons a pointer cursor; v4 does not. */
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@utility font-mono-key {
+  font-family: var(--font-mono);
+}
+
+@utility safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@utility safe-area-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+@utility scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

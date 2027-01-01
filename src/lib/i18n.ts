@@ -152,7 +152,7 @@ export const SUPPORTED_UI_LOCALES: { code: string; label: string }[] = [
 function detectLocale(): string {
   if (typeof navigator === "undefined") return "en";
   const raw = (navigator.language || "en").toLowerCase();
-  const base = raw.split("-")[0];
+  const base = raw.split("-")[0] ?? "en";
   return DICT[base] ? base : "en";
 }
 

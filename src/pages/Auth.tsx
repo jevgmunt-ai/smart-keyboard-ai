@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { useNavigate, useSearchParams } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
 import { Button } from "@/components/ui/button";
@@ -29,12 +29,20 @@ export default function Auth() {
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
 
+  // Leave once: this page stays mounted while the navigation it started is pending, and by
+  // then the address no longer carries `next`, so a second run would send the visitor to "/".
+  const redirected = useRef(false);
   useEffect(() => {
+    const leave = () => {
+      if (redirected.current) return;
+      redirected.current = true;
+      navigate(next, { replace: true });
+    };
     const { data: sub } = supabase.auth.onAuthStateChange((_e, session) => {
-      if (session) navigate(next, { replace: true });
+      if (session) leave();
     });
     supabase.auth.getSession().then(({ data }) => {
-      if (data.session) navigate(next, { replace: true });
+      if (data.session) leave();
     });
     return () => sub.subscription.unsubscribe();
   }, [navigate, next]);

@@ -4,6 +4,8 @@ import translateTool from "./tools/translate";
 import toneTool from "./tools/tone";
 import rewriteTool from "./tools/rewrite";
 
+type McpTools = Parameters<typeof defineMcp>[0]["tools"];
+
 const projectRef = import.meta.env.VITE_SUPABASE_PROJECT_ID ?? "project-ref-unset";
 
 export default defineMcp({
@@ -16,5 +18,7 @@ export default defineMcp({
     issuer: `https://${projectRef}.supabase.co/auth/v1`,
     acceptedAudiences: "authenticated",
   }),
-  tools: [grammarTool, translateTool, toneTool, rewriteTool],
+  // defineTool types an absent outputSchema as `undefined`, which the library's own
+  // AnyToolDefinition rejects under exactOptionalPropertyTypes; the values are valid tools.
+  tools: [grammarTool, translateTool, toneTool, rewriteTool] as unknown as McpTools,
 });

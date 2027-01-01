@@ -10,8 +10,8 @@ type Payload = {
 };
 
 export async function callAiKeyboard(payload: Payload, userToken: string): Promise<string> {
-  const supabaseUrl = process.env.SUPABASE_URL;
-  const anonKey = process.env.SUPABASE_PUBLISHABLE_KEY ?? process.env.SUPABASE_ANON_KEY;
+  const supabaseUrl = process.env["SUPABASE_URL"];
+  const anonKey = process.env["SUPABASE_PUBLISHABLE_KEY"] ?? process.env["SUPABASE_ANON_KEY"];
   if (!supabaseUrl || !anonKey) {
     throw new Error("Backend not configured");
   }
