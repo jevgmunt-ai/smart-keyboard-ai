@@ -82,7 +82,7 @@ export default function Auth() {
     <main className="min-h-[100dvh] flex items-center justify-center px-4 bg-background">
       <div className="w-full max-w-sm space-y-6">
         <div className="flex flex-col items-center gap-2">
-          <img src={logo} alt="SmartType" width={48} height={48} className="h-12 w-12 rounded-lg" />
+          <img src={logo} alt="Logo SmartType AI Keyboard" width={48} height={48} className="h-12 w-12 rounded-lg" />
           <h1 className="text-lg font-semibold">SmartType AI Keyboard</h1>
           <p className="text-xs text-muted-foreground">
             {mode === "signin" ? "Přihlaste se pro pokračování" : "Vytvořte si účet"}

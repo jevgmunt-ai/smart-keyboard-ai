@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://smarttypeapp.org/sitemap.xml
+Sitemap: https://smart-keyboard-ai.lovable.app/sitemap.xml
